@@ -25,7 +25,6 @@ import {
   tap,
 } from 'rxjs';
 import { SelectButton } from 'primeng/selectbutton';
-import { ToggleSwitch } from 'primeng/toggleswitch';
 import { ActivitiesService } from '../activities/activities.service';
 import { Activity, ActivityDateRange } from '../activities/activity.interface';
 import { ActivityItem } from '../activities/activity-item/activity-item';
@@ -44,7 +43,7 @@ const CURRENT_TIME_UPDATE_INTERVAL = 5 * 60 * 1000;
 
 @Component({
   selector: 'app-week-view',
-  imports: [FormsModule, SelectButton, ToggleSwitch, ActivityItem, CreateActivityDialog],
+  imports: [FormsModule, SelectButton, ActivityItem, CreateActivityDialog],
   templateUrl: './week-view.html',
   styleUrl: './week-view.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -65,7 +64,6 @@ export class WeekView {
   });
 
   protected readonly weekStartsOn = signal<WeekStart>('monday');
-  protected readonly showWeekends = signal(true);
   protected readonly loadingActivities = signal(false);
   protected readonly createActivityDialogVisible = signal(false);
   protected readonly selectedActivity = signal<Activity | null>(null);
@@ -117,11 +115,6 @@ export class WeekView {
   protected readonly weekLabel = computed(
     () => `${this.weekDays()[0].dateLabel} - ${this.weekDays()[6].dateLabel}`,
   );
-
-  protected readonly visibleDays = computed(() => {
-    const days = this.weekDays();
-    return this.showWeekends() ? days : days.filter((day) => !day.weekend);
-  });
 
   protected readonly activitiesByDay = computed(() => {
     const byDay = new Map<string, DayActivity[]>();

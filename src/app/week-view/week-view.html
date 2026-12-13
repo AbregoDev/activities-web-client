@@ -13,27 +13,17 @@
         <button type="button" (click)="openCreateActivityDialog()">New activity</button>
       </nav>
     </div>
-    <div class="week-options">
-      <div class="start-option">
-        <span id="week-start-label">Week starts on</span>
-        <p-selectbutton
-          [options]="startOptions"
-          optionLabel="label"
-          optionValue="value"
-          [allowEmpty]="false"
-          [ngModel]="weekStartsOn()"
-          (ngModelChange)="weekStartsOn.set($event)"
-          ariaLabelledBy="week-start-label"
-        />
-      </div>
-      <label class="weekend-option">
-        <p-toggleswitch
-          [ngModel]="showWeekends()"
-          (ngModelChange)="showWeekends.set($event)"
-          ariaLabel="Show weekends"
-        />
-        <span>Show weekends</span>
-      </label>
+    <div class="start-option">
+      <span id="week-start-label">Week starts on</span>
+      <p-selectbutton
+        [options]="startOptions"
+        optionLabel="label"
+        optionValue="value"
+        [allowEmpty]="false"
+        [ngModel]="weekStartsOn()"
+        (ngModelChange)="weekStartsOn.set($event)"
+        ariaLabelledBy="week-start-label"
+      />
     </div>
   </header>
 
@@ -49,11 +39,11 @@
       class="calendar"
       role="grid"
       aria-label="Weekly schedule"
-      [style.--day-count]="visibleDays().length"
+      [style.--day-count]="weekDays().length"
     >
       <div class="calendar-row" role="row">
         <div class="time-heading" role="columnheader">Time</div>
-        @for (day of visibleDays(); track day.dateKey) {
+        @for (day of weekDays(); track day.dateKey) {
           <div
             class="day-heading"
             role="columnheader"
@@ -69,7 +59,7 @@
       @for (hour of hours; track hour) {
         <div class="calendar-row" role="row">
           <div class="hour-heading" role="rowheader">{{ hour }}</div>
-          @for (day of visibleDays(); track day.dateKey) {
+          @for (day of weekDays(); track day.dateKey) {
             <div
               class="hour-cell"
               role="gridcell"
@@ -87,7 +77,7 @@
           aria-label="Current time"
           [style.--current-time-minutes]="currentTimePositionMinutes()"
         ></div>
-        @for (day of visibleDays(); track day.dateKey) {
+        @for (day of weekDays(); track day.dateKey) {
           <div class="activity-column" [style.grid-column]="$index + 2">
             @for (item of activitiesByDay().get(day.dateKey); track item.activity.id) {
               <app-activity-item

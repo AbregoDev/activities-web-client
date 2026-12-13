@@ -1,7 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { SelectButton } from 'primeng/selectbutton';
-import { ToggleSwitch } from 'primeng/toggleswitch';
 import { of } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ActivitiesService } from '../activities/activities.service';
@@ -122,12 +121,8 @@ describe('WeekView', () => {
       '2026-11-08',
     );
     expect(element.querySelector('.day-heading.today')?.classList.contains('weekend')).toBe(true);
-    fixture.debugElement
-      .query(By.directive(ToggleSwitch))
-      .triggerEventHandler('ngModelChange', false);
-    await fixture.whenStable();
-    expect(element.querySelectorAll('.today')).toHaveLength(0);
-    expect(element.querySelectorAll('.day-heading time')).toHaveLength(5);
+    expect(element.querySelectorAll('.day-heading time')).toHaveLength(7);
+    expect(element.querySelectorAll('.hour-cell')).toHaveLength(24 * 7);
     expect(fixture.componentInstance.weekRange().startDate).toBe('2026-11-08');
   });
 
@@ -190,16 +185,13 @@ describe('WeekView', () => {
     expect(fixture.componentInstance.weekRange().startDate).toBe('2026-11-02');
   });
 
-  it('hides weekend columns without changing the fetching range', async () => {
+  it('keeps weekend columns visible when the week starts on Sunday', async () => {
     await setWeekStart('sunday');
     const range = fixture.componentInstance.weekRange();
-    fixture.debugElement
-      .query(By.directive(ToggleSwitch))
-      .triggerEventHandler('ngModelChange', false);
-    await fixture.whenStable();
-    expect(element.querySelectorAll('.day-heading time')).toHaveLength(5);
-    expect(element.querySelector('.day-heading time')?.getAttribute('datetime')).toBe('2026-11-02');
-    expect(element.querySelectorAll('.calendar-row:nth-child(2) .hour-cell')).toHaveLength(5);
+    expect(element.querySelectorAll('.day-heading time')).toHaveLength(7);
+    expect(element.querySelector('.day-heading time')?.getAttribute('datetime')).toBe('2026-11-01');
+    expect(element.querySelectorAll('.calendar-row:nth-child(2) .hour-cell')).toHaveLength(7);
+    expect(element.querySelectorAll('.day-heading.weekend')).toHaveLength(2);
     expect(fixture.componentInstance.weekRange()).toEqual(range);
     expect(element.querySelector('.week-range')?.textContent).toBe('1/nov/2026 - 7/nov/2026');
   });
@@ -262,7 +254,7 @@ describe('WeekView', () => {
     ]);
   });
 
-  it('keeps activity columns aligned when changing week start and hiding weekends', async () => {
+  it('keeps activity columns aligned when changing week start', async () => {
     await setWeekStart('sunday');
     expectActivityColumns();
     expect(element.querySelectorAll('app-activity-item')).toHaveLength(1);
@@ -270,12 +262,7 @@ describe('WeekView', () => {
     expectActivityColumns();
     expect(element.querySelector('.activity-column')?.textContent).toContain('Walk the dog');
     expect(element.querySelectorAll('app-activity-item')).toHaveLength(2);
-    fixture.debugElement
-      .query(By.directive(ToggleSwitch))
-      .triggerEventHandler('ngModelChange', false);
-    await fixture.whenStable();
-    expectActivityColumns();
-    expect(element.querySelectorAll('app-activity-item')).toHaveLength(0);
+    expect(element.querySelectorAll('.day-heading time')).toHaveLength(7);
   });
 
   it('updates an activity and refreshes it into its new calendar position', async () => {

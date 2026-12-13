@@ -12,9 +12,7 @@
 
 .week-toolbar,
 .week-navigation,
-.week-options,
-.start-option,
-.weekend-option {
+.start-option {
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -66,20 +64,10 @@ h1 {
   font-variant-numeric: tabular-nums;
 }
 
-.week-options {
-  flex-wrap: wrap;
-  gap: 1.5rem;
-  font-size: 0.875rem;
-}
-
 .start-option {
   flex-wrap: wrap;
   gap: 0.75rem;
-}
-
-.weekend-option {
-  gap: 0.5rem;
-  cursor: pointer;
+  font-size: 0.875rem;
 }
 
 .calendar-scroll {
@@ -229,13 +217,8 @@ h1 {
     padding: 0.75rem;
   }
 
-  .week-toolbar,
-  .week-options {
+  .week-toolbar {
     align-items: flex-start;
     gap: 1rem;
-  }
-
-  .week-options {
-    width: 100%;
   }
 }
