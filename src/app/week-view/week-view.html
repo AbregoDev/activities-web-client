@@ -44,7 +44,7 @@
     (activitySaved)="activitySaved()"
   />
 
-  <div class="calendar-scroll" tabindex="0" role="region" aria-label="Hourly week calendar">
+  <div #calendarScroll class="calendar-scroll" tabindex="0" role="region" aria-label="Hourly week calendar">
     <div
       class="calendar"
       role="grid"
@@ -81,6 +81,7 @@
       }
       <div class="activity-layer">
         <div
+          #currentTimeIndicator
           class="current-time-indicator"
           role="separator"
           aria-label="Current time"

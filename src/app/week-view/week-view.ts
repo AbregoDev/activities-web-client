@@ -1,4 +1,13 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  afterNextRender,
+  computed,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import {
@@ -42,6 +51,9 @@ const CURRENT_TIME_UPDATE_INTERVAL = 5 * 60 * 1000;
 })
 export class WeekView {
   private readonly activitiesService = inject(ActivitiesService);
+  private readonly calendarScroll = viewChild<ElementRef<HTMLElement>>('calendarScroll');
+  private readonly currentTimeIndicator =
+    viewChild<ElementRef<HTMLElement>>('currentTimeIndicator');
   private readonly refreshRequests = new Subject<void>();
   private readonly selectedDate = signal(new Date());
   private readonly todayDateKey = signal(this.toDateKey(this.selectedDate()));
@@ -125,6 +137,8 @@ export class WeekView {
   });
 
   constructor() {
+    afterNextRender(() => this.scrollToCurrentTime());
+
     interval(CURRENT_TIME_UPDATE_INTERVAL)
       .pipe(takeUntilDestroyed())
       .subscribe(() => this.currentTime.set(new Date()));
@@ -155,6 +169,16 @@ export class WeekView {
         takeUntilDestroyed(),
       )
       .subscribe();
+  }
+
+  private scrollToCurrentTime(): void {
+    const container = this.calendarScroll()?.nativeElement;
+    const indicator = this.currentTimeIndicator()?.nativeElement;
+    if (!container || !indicator) {
+      return;
+    }
+    const offset = indicator.getBoundingClientRect().top - container.getBoundingClientRect().top;
+    container.scrollTop += offset - container.clientHeight / 2;
   }
 
   private getActivitiesForWeek(
