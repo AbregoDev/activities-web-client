@@ -1,1 +1,19 @@
-<app-week-view />
+<header class="app-header">
+  <p-button
+    [outlined]="true"
+    severity="secondary"
+    ariaLabel="Open menu"
+    (onClick)="menuOpen.set(true)"
+  >
+    <svg data-p-icon="bars" [size]="20"></svg>
+  </p-button>
+</header>
+
+<p-drawer header="Menu" [visible]="menuOpen()" (visibleChange)="menuOpen.set($event)">
+  <nav class="app-nav">
+    <a routerLink="/week" routerLinkActive="active" (click)="menuOpen.set(false)">Week view</a>
+    <a routerLink="/habits" routerLinkActive="active" (click)="menuOpen.set(false)">Habits</a>
+  </nav>
+</p-drawer>
+
+<router-outlet />
